@@ -1,0 +1,99 @@
+# Tarjeta del dashboard: Editar dashboard → Añadir tarjeta → Manual → pegar todo.
+# Arriba: botones (muestran el último vaciado; al pulsarlos guardan la fecha actual).
+# Abajo: tabla con los días desde cada vaciado (⚠️ = ya toca). Los límites de días
+# están en la lista `cubos` del final, con el formato: icono|nombre|tipo|helper|límite.
+type: vertical-stack
+cards:
+  - type: heading
+    heading: "♻️ Reciclaje"
+    heading_style: title
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: tile
+        entity: input_datetime.vaciado_marron
+        name: "Marrón · orgánico"
+        icon: mdi:food-apple
+        color: brown
+        vertical: true
+        tap_action:
+          action: perform-action
+          perform_action: script.vaciado_marron
+      - type: tile
+        entity: input_datetime.vaciado_amarillo
+        name: "Amarillo · envases"
+        icon: mdi:bottle-soda
+        color: yellow
+        vertical: true
+        tap_action:
+          action: perform-action
+          perform_action: script.vaciado_amarillo
+      - type: tile
+        entity: input_datetime.vaciado_gris
+        name: "Gris · resto"
+        icon: mdi:delete
+        color: grey
+        vertical: true
+        tap_action:
+          action: perform-action
+          perform_action: script.vaciado_gris
+      - type: tile
+        entity: input_datetime.vaciado_azul
+        name: "Azul · papel y cartón"
+        icon: mdi:newspaper-variant
+        color: blue
+        vertical: true
+        tap_action:
+          action: perform-action
+          perform_action: script.vaciado_azul
+      - type: tile
+        entity: input_datetime.vaciado_verde
+        name: "Verde · vidrio"
+        icon: mdi:bottle-wine
+        color: green
+        vertical: true
+        tap_action:
+          action: perform-action
+          perform_action: script.vaciado_verde
+      - type: tile
+        entity: input_datetime.vaciado_pilas
+        name: "Pilas y baterías"
+        icon: mdi:battery-alert
+        color: red
+        vertical: true
+        tap_action:
+          action: perform-action
+          perform_action: script.vaciado_pilas
+      - type: tile
+        entity: input_datetime.vaciado_garbigune
+        name: "Garbigune"
+        icon: mdi:truck-delivery
+        color: purple
+        vertical: true
+        tap_action:
+          action: perform-action
+          perform_action: script.vaciado_garbigune
+  - type: markdown
+    content: |
+      {% set cubos = [
+        ('🟤 Marrón', 'input_datetime.vaciado_marron', 3),
+        ('🟡 Amarillo', 'input_datetime.vaciado_amarillo', 7),
+        ('⚪ Gris', 'input_datetime.vaciado_gris', 5),
+        ('🔵 Azul', 'input_datetime.vaciado_azul', 14),
+        ('🟢 Verde', 'input_datetime.vaciado_verde', 30),
+        ('🔴 Pilas y baterías', 'input_datetime.vaciado_pilas', 60),
+        ('🟣 Garbigune', 'input_datetime.vaciado_garbigune', 30)
+      ] %}
+      | Contenedor | Han pasado | Último vaciado |
+      |:--|:--|:--|
+      {%- for nombre, ent, limite in cubos %}
+      {%- set s = states(ent) %}
+      {%- set d = (s | as_datetime | as_local) if s not in ['unknown', 'unavailable', ''] else none %}
+      {%- if d is none or d.year < 2000 %}
+      | {{ nombre }} | sin registrar | — |
+      {%- else %}
+      {%- set dias = ((now() - d).total_seconds() / 86400) | int %}
+      | {{ nombre }} | {{ 'hoy' if dias == 0 else (dias ~ (' día' if dias == 1 else ' días')) }}{{ ' ⚠️' if dias >= limite else '' }} | {{ d.strftime('%d/%m %H:%M') }} |
+      {%- endif %}
+      {%- endfor %}

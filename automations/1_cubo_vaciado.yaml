@@ -1,0 +1,25 @@
+# Al escanear un tag NFC guarda la fecha y hora de vaciado de ese contenedor.
+# Ajustes → Automatizaciones y escenas → Crear → Crear nueva → ⋮ → Editar en YAML → pegar.
+alias: "Reciclaje: cubo vaciado"
+mode: queued
+variables:
+  mapa:
+    cubo_marron: input_datetime.vaciado_marron
+    cubo_amarillo: input_datetime.vaciado_amarillo
+    cubo_gris: input_datetime.vaciado_gris
+    cubo_azul: input_datetime.vaciado_azul
+    cubo_verde: input_datetime.vaciado_verde
+    pilas: input_datetime.vaciado_pilas
+    garbigune: input_datetime.vaciado_garbigune
+triggers:
+  - trigger: event
+    event_type: tag_scanned
+conditions:
+  - condition: template
+    value_template: "{{ trigger.event.data.tag_id in mapa }}"
+actions:
+  - action: input_datetime.set_datetime
+    target:
+      entity_id: "{{ mapa[trigger.event.data.tag_id] }}"
+    data:
+      datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"

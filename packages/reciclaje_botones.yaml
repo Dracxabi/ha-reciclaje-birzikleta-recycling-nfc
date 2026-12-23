@@ -1,0 +1,75 @@
+# Reciclaje · botones manuales (un script por contenedor), por si se olvida escanear el NFC.
+# Copia este archivo a /config/packages/ y reinicia Home Assistant.
+# Cada script guarda la fecha y hora actuales en su helper input_datetime.vaciado_*
+
+script:
+  vaciado_marron:
+    alias: "Vaciado Marrón · orgánico"
+    icon: mdi:food-apple
+    mode: single
+    sequence:
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.vaciado_marron
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+  vaciado_amarillo:
+    alias: "Vaciado Amarillo · envases"
+    icon: mdi:bottle-soda
+    mode: single
+    sequence:
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.vaciado_amarillo
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+  vaciado_gris:
+    alias: "Vaciado Gris · resto"
+    icon: mdi:delete
+    mode: single
+    sequence:
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.vaciado_gris
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+  vaciado_azul:
+    alias: "Vaciado Azul · papel y cartón"
+    icon: mdi:newspaper-variant
+    mode: single
+    sequence:
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.vaciado_azul
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+  vaciado_verde:
+    alias: "Vaciado Verde · vidrio"
+    icon: mdi:bottle-wine
+    mode: single
+    sequence:
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.vaciado_verde
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+  vaciado_pilas:
+    alias: "Vaciado Pilas y baterías"
+    icon: mdi:battery-alert
+    mode: single
+    sequence:
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.vaciado_pilas
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+  vaciado_garbigune:
+    alias: "Vaciado Garbigune"
+    icon: mdi:truck-delivery
+    mode: single
+    sequence:
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.vaciado_garbigune
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"

@@ -1,0 +1,138 @@
+# OPCIONAL · SIN PROBAR en todas las instalaciones.
+# Sensores con los días desde el último vaciado y botones manuales (template).
+# No hace falta para que el proyecto funcione: la tarjeta del dashboard ya calcula
+# los días por sí sola y los botones manuales son los scripts de reciclaje_botones.yaml.
+# Si lo quieres: cópialo a /config/packages/ y reinicia Home Assistant.
+
+template:
+  - sensor:
+      # "limite" = días a partir de los cuales te avisa. Ajústalo a tu ritmo.
+      - name: "Días cubo marrón"
+        unique_id: dias_cubo_marron
+        unit_of_measurement: "d"
+        icon: mdi:food-apple
+        availability: "{{ states('input_datetime.vaciado_marron') not in ['unknown','unavailable'] }}"
+        state: "{{ ((now() - states('input_datetime.vaciado_marron') | as_datetime | as_local).total_seconds() / 86400) | round(1) }}"
+        attributes:
+          cubo: "Marrón (orgánico)"
+          limite: 3
+      - name: "Días cubo amarillo"
+        unique_id: dias_cubo_amarillo
+        unit_of_measurement: "d"
+        icon: mdi:recycle
+        availability: "{{ states('input_datetime.vaciado_amarillo') not in ['unknown','unavailable'] }}"
+        state: "{{ ((now() - states('input_datetime.vaciado_amarillo') | as_datetime | as_local).total_seconds() / 86400) | round(1) }}"
+        attributes:
+          cubo: "Amarillo (envases)"
+          limite: 7
+      - name: "Días cubo gris"
+        unique_id: dias_cubo_gris
+        unit_of_measurement: "d"
+        icon: mdi:delete
+        availability: "{{ states('input_datetime.vaciado_gris') not in ['unknown','unavailable'] }}"
+        state: "{{ ((now() - states('input_datetime.vaciado_gris') | as_datetime | as_local).total_seconds() / 86400) | round(1) }}"
+        attributes:
+          cubo: "Gris (resto)"
+          limite: 5
+      - name: "Días cubo azul"
+        unique_id: dias_cubo_azul
+        unit_of_measurement: "d"
+        icon: mdi:newspaper-variant
+        availability: "{{ states('input_datetime.vaciado_azul') not in ['unknown','unavailable'] }}"
+        state: "{{ ((now() - states('input_datetime.vaciado_azul') | as_datetime | as_local).total_seconds() / 86400) | round(1) }}"
+        attributes:
+          cubo: "Azul (papel y cartón)"
+          limite: 14
+      - name: "Días cubo verde"
+        unique_id: dias_cubo_verde
+        unit_of_measurement: "d"
+        icon: mdi:bottle-wine
+        availability: "{{ states('input_datetime.vaciado_verde') not in ['unknown','unavailable'] }}"
+        state: "{{ ((now() - states('input_datetime.vaciado_verde') | as_datetime | as_local).total_seconds() / 86400) | round(1) }}"
+        attributes:
+          cubo: "Verde (vidrio)"
+          limite: 30
+      - name: "Días pilas"
+        unique_id: dias_pilas
+        unit_of_measurement: "d"
+        icon: mdi:battery-alert
+        availability: "{{ states('input_datetime.vaciado_pilas') not in ['unknown','unavailable'] }}"
+        state: "{{ ((now() - states('input_datetime.vaciado_pilas') | as_datetime | as_local).total_seconds() / 86400) | round(1) }}"
+        attributes:
+          cubo: "Pilas y baterías"
+          limite: 60
+      - name: "Días Garbigune"
+        unique_id: dias_garbigune
+        unit_of_measurement: "d"
+        icon: mdi:truck-delivery
+        availability: "{{ states('input_datetime.vaciado_garbigune') not in ['unknown','unavailable'] }}"
+        state: "{{ ((now() - states('input_datetime.vaciado_garbigune') | as_datetime | as_local).total_seconds() / 86400) | round(1) }}"
+        attributes:
+          cubo: "Garbigune"
+          limite: 30
+
+  # Botones manuales (por si se olvida escanear el NFC)
+  - button:
+      - name: "Vaciado marrón"
+        unique_id: boton_vaciado_marron
+        icon: mdi:food-apple
+        press:
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.vaciado_marron
+            data:
+              datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - name: "Vaciado amarillo"
+        unique_id: boton_vaciado_amarillo
+        icon: mdi:recycle
+        press:
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.vaciado_amarillo
+            data:
+              datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - name: "Vaciado gris"
+        unique_id: boton_vaciado_gris
+        icon: mdi:delete
+        press:
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.vaciado_gris
+            data:
+              datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - name: "Vaciado azul"
+        unique_id: boton_vaciado_azul
+        icon: mdi:newspaper-variant
+        press:
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.vaciado_azul
+            data:
+              datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - name: "Vaciado verde"
+        unique_id: boton_vaciado_verde
+        icon: mdi:bottle-wine
+        press:
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.vaciado_verde
+            data:
+              datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - name: "Vaciado pilas"
+        unique_id: boton_vaciado_pilas
+        icon: mdi:battery-alert
+        press:
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.vaciado_pilas
+            data:
+              datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - name: "Vaciado Garbigune"
+        unique_id: boton_vaciado_garbigune
+        icon: mdi:truck-delivery
+        press:
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.vaciado_garbigune
+            data:
+              datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"

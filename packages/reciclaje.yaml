@@ -1,0 +1,35 @@
+# Reciclaje · helpers (un input_datetime por contenedor).
+# Copia este archivo a /config/packages/ y reinicia Home Assistant.
+# Necesita en configuration.yaml:
+#   homeassistant:
+#     packages: !include_dir_named packages
+
+input_datetime:
+  vaciado_marron:
+    name: Marrón (orgánico) vaciado
+    has_date: true
+    has_time: true
+  vaciado_amarillo:
+    name: Amarillo (envases) vaciado
+    has_date: true
+    has_time: true
+  vaciado_gris:
+    name: Gris (resto) vaciado
+    has_date: true
+    has_time: true
+  vaciado_azul:
+    name: Azul (papel y cartón) vaciado
+    has_date: true
+    has_time: true
+  vaciado_verde:
+    name: Verde (vidrio) vaciado
+    has_date: true
+    has_time: true
+  vaciado_pilas:
+    name: Pilas y baterías vaciado
+    has_date: true
+    has_time: true
+  vaciado_garbigune:
+    name: Garbigune llevado
+    has_date: true
+    has_time: true

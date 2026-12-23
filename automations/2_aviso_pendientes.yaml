@@ -1,0 +1,50 @@
+# Avisa por Telegram con los contenedores que ya toca vaciar (o que no hay ninguno).
+# Ajustes → Automatizaciones y escenas → Crear → Crear nueva → ⋮ → Editar en YAML → pegar.
+alias: "Reciclaje: aviso cubos pendientes"
+mode: single
+variables:
+  # formato de cada cubo: icono | nombre | tipo | helper | límite en días
+  cubos:
+    - "🟤|Marrón|orgánico|input_datetime.vaciado_marron|3"
+    - "🟡|Amarillo|envases|input_datetime.vaciado_amarillo|7"
+    - "⚪|Gris|resto|input_datetime.vaciado_gris|5"
+    - "🔵|Azul|papel y cartón|input_datetime.vaciado_azul|14"
+    - "🟢|Verde|vidrio|input_datetime.vaciado_verde|30"
+    - "🔴|Pilas|pilas y baterías|input_datetime.vaciado_pilas|60"
+    - "🟣|Garbigune|punto limpio|input_datetime.vaciado_garbigune|30"
+  pendientes: >-
+    {%- set ns = namespace(l=[]) -%}
+    {%- for c in cubos -%}
+      {%- set p = c.split('|') -%}
+      {%- set s = states(p[3]) -%}
+      {%- if s not in ['unknown', 'unavailable', ''] -%}
+        {%- set d = s | as_datetime | as_local -%}
+        {%- if d.year >= 2000 -%}
+          {%- set dias = ((now() - d).total_seconds() / 86400) | int -%}
+          {%- if dias >= (p[4] | int) -%}
+            {%- set ns.l = ns.l + [p[0] ~ ' ' ~ p[1] ~ ' - ' ~ p[2] ~ ' · ' ~ dias ~ ' días'] -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {{- ns.l | join('\n') -}}
+  mensaje: >-
+    {%- if pendientes | length > 0 -%}
+    {{- 'Toca vaciar:' ~ '\n\n' ~ pendientes ~ '\n\nCuando lo hagáis, escanead el tag o pulsad el botón.' -}}
+    {%- else -%}
+    ✅ Todo al día. Hoy no hay ningún contenedor que se necesite vaciar.
+    {%- endif -%}
+triggers:
+  - trigger: time
+    # Una hora: at: "20:00:00"  ·  Varias: at: ["06:00:00", "20:00:00"]
+    at: "20:00:00"
+actions:
+  # Sustituye CHAT_ID por el id de tu chat de Telegram (integración Telegram bot).
+  - action: telegram_bot.send_message
+    metadata: {}
+    data:
+      chat_id:
+        - 'CHAT_ID'
+      parse_mode: plain_text
+      title: "♻️ Reciclaje"
+      message: "{{ mensaje }}"
