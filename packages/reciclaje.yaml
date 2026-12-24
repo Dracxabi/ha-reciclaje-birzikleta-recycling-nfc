@@ -33,3 +33,7 @@ input_datetime:
     name: Garbigune llevado
     has_date: true
     has_time: true
+  vaciado_sigre:
+    name: SIGRE (medicamentos) llevado
+    has_date: true
+    has_time: true
