@@ -73,7 +73,7 @@ extras/sensores_y_botones.yaml     opcional, sin probar
 
 ## Personalizar
 
-- **Límites de días:** en la lista `cubos` de `automations/2_aviso_pendientes.yaml` y en la de `dashboard/tarjeta_reciclaje.yaml`. Cada elemento tiene el formato `icono|nombre|tipo|helper|límite`. Cámbialos en los dos sitios.
+- **Límites de días:** en la lista `cubos` de `automations/2_aviso_pendientes.yaml` y en la de `dashboard/tarjeta_reciclaje.yaml`. En la automatización cada elemento tiene el formato `icono|nombre|tipo|helper|límite`; en la tarjeta, `('icono nombre', 'helper', límite)`. Cámbialos en los dos sitios.
 - **Horas del aviso:** bloque `triggers` de la automatización 2. Puedes poner varias horas: `at: ["06:00:00", "20:00:00"]`.
 - **Textos del mensaje:** variable `mensaje` de la automatización 2.
 
