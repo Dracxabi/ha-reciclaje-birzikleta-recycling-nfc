@@ -42,6 +42,7 @@ El **ID de la etiqueta** tiene que ser exactamente el de esta tabla. El **límit
 | `cubo_verde` | 🟢 Verde (vidrio) | `input_datetime.vaciado_verde` | 30 |
 | `pilas` | 🔴 Pilas y baterías | `input_datetime.vaciado_pilas` | 60 |
 | `garbigune` | 🟣 Garbigune | `input_datetime.vaciado_garbigune` | 30 |
+| `sigre` | 💊 SIGRE (medicamentos) | `input_datetime.vaciado_sigre` | 90 |
 
 La automatizacion esta basada en los contenedores de Euskadi. Para adaptarlos a tu zona, cambia los nombres y los límites en los helpers, los scripts, la tarjeta y la lista `cubos` de la automatización 2.
 
