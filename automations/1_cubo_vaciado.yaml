@@ -11,6 +11,7 @@ variables:
     cubo_verde: input_datetime.vaciado_verde
     pilas: input_datetime.vaciado_pilas
     garbigune: input_datetime.vaciado_garbigune
+    sigre: input_datetime.vaciado_sigre
 triggers:
   - trigger: event
     event_type: tag_scanned

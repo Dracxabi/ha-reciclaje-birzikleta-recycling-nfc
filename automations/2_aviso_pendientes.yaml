@@ -12,6 +12,7 @@ variables:
     - "🟢|Verde|vidrio|input_datetime.vaciado_verde|30"
     - "🔴|Pilas|pilas y baterías|input_datetime.vaciado_pilas|60"
     - "🟣|Garbigune|punto limpio|input_datetime.vaciado_garbigune|30"
+    - "💊|SIGRE|medicamentos|input_datetime.vaciado_sigre|90"
   pendientes: >-
     {%- set ns = namespace(l=[]) -%}
     {%- for c in cubos -%}
