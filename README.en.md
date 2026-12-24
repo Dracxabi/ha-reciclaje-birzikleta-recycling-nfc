@@ -44,6 +44,7 @@ The **tag ID** must match this table exactly. The **limit** is the number of day
 | `cubo_verde` | 🟢 Green (glass) | `input_datetime.vaciado_verde` | 30 |
 | `pilas` | 🔴 Batteries | `input_datetime.vaciado_pilas` | 60 |
 | `garbigune` | 🟣 Garbigune (recycling point) | `input_datetime.vaciado_garbigune` | 30 |
+| `sigre` | 💊 SIGRE (medicines) | `input_datetime.vaciado_sigre` | 90 |
 
 These are the bins used in the Basque Country. To adapt them to your area, change the names and limits in the helpers, the scripts, the card and the `cubos` list of automation 2.
 
@@ -75,7 +76,7 @@ extras/sensores_y_botones.yaml      optional, untested
 
 ## Customizing
 
-- **Day limits:** in the `cubos` list of `automations/2_aviso_pendientes.yaml` and in the one in `dashboard/tarjeta_reciclaje.yaml`. Each entry has the format `icon|name|type|helper|limit`. Change them in both places.
+- **Day limits:** in the `cubos` list of `automations/2_aviso_pendientes.yaml` and in the one in `dashboard/tarjeta_reciclaje.yaml`. In the automation each entry has the format `icon|name|type|helper|limit`; in the card it is `('icon name', 'helper', limit)`. Change them in both places.
 - **Reminder times:** the `triggers` block of automation 2. You can set several times: `at: ["06:00:00", "20:00:00"]`.
 - **Message text:** the `mensaje` variable of automation 2.
 
