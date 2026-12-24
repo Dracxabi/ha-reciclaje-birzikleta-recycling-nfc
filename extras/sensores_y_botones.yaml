@@ -70,6 +70,15 @@ template:
         attributes:
           cubo: "Garbigune"
           limite: 30
+      - name: "Días SIGRE"
+        unique_id: dias_sigre
+        unit_of_measurement: "d"
+        icon: mdi:pill
+        availability: "{{ states('input_datetime.vaciado_sigre') not in ['unknown','unavailable'] }}"
+        state: "{{ ((now() - states('input_datetime.vaciado_sigre') | as_datetime | as_local).total_seconds() / 86400) | round(1) }}"
+        attributes:
+          cubo: "SIGRE (medicamentos)"
+          limite: 90
 
   # Botones manuales (por si se olvida escanear el NFC)
   - button:
@@ -134,5 +143,14 @@ template:
           - action: input_datetime.set_datetime
             target:
               entity_id: input_datetime.vaciado_garbigune
+            data:
+              datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - name: "Vaciado SIGRE"
+        unique_id: boton_vaciado_sigre
+        icon: mdi:pill
+        press:
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.vaciado_sigre
             data:
               datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
