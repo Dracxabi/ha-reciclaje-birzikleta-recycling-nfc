@@ -75,7 +75,7 @@ extras/sensores_y_botones.yaml      aukerakoa, probatu gabe
 
 ## Pertsonalizatu
 
-- **Egun-mugak:** `automations/2_aviso_pendientes.yaml` fitxategiko `cubos` zerrendan eta `dashboard/tarjeta_reciclaje.yaml` fitxategikoan. Elementu bakoitzak formatu hau du: `ikonoa|izena|mota|helper-a|muga`. Aldatu bi lekuetan.
+- **Egun-mugak:** `automations/2_aviso_pendientes.yaml` fitxategiko `cubos` zerrendan eta `dashboard/tarjeta_reciclaje.yaml` fitxategikoan. Automatizazioan, elementu bakoitzak formatu hau du: ikonoa|izena|mota|helper-a|muga; txartelean, ('ikonoa izena', 'helper-a', muga). Aldatu bi lekuetan.
 - **Abisuaren orduak:** 2. automatizazioaren `triggers` blokea. Ordu bat baino gehiago jar dezakezu: `at: ["06:00:00", "20:00:00"]`.
 - **Mezuaren testuak:** 2. automatizazioaren `mensaje` aldagaia.
 
