@@ -44,6 +44,7 @@ Mezuaren testua gaztelaniaz dago. Aldatzeko, editatu automatizazioaren 2. `mensa
 | `cubo_verde` | 🟢 Berdea (beira) | `input_datetime.vaciado_verde` | 30 |
 | `pilas` | 🔴 Pilak eta bateriak | `input_datetime.vaciado_pilas` | 60 |
 | `garbigune` | 🟣 Garbigunea | `input_datetime.vaciado_garbigune` | 30 |
+| `sigre` | 💊 SIGRE (sendagaiak) | `input_datetime.vaciado_sigre` | 90 |
 
 Automatizazioa Euskadiko ontzietan oinarrizen da. Zure zonaldera egokitzeko, aldatu izenak eta mugak helper-etan, script-etan, txartelean eta 2. automatizazioaren `cubos` zerrendan.
 
